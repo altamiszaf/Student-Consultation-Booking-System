@@ -1,0 +1,8 @@
+<?php
+require_once '../config/database.php'; require_once '../includes/auth.php'; require_lecturer();
+$uid=(int)current_user()['user_id'];
+$st=$conn->prepare("SELECT b.booking_id,b.status,s.consultation_date,s.start_time,s.end_time,s.consultation_type,s.location,s.meeting_link,u.full_name student FROM bookings b JOIN consultation_slots s ON s.slot_id=b.slot_id JOIN users u ON u.user_id=b.student_id WHERE s.lecturer_id=? AND b.status='Approved' AND s.consultation_date>=CURDATE() ORDER BY s.consultation_date,s.start_time"); $st->bind_param('i',$uid); $st->execute(); $rows=$st->get_result();
+$pageTitle='Upcoming consultations'; $base='../'; require '../includes/header.php';
+?>
+<div class="dashboard-layout"><aside><?php require '../includes/sidebar.php'; ?></aside><section class="dashboard-main"><h2 class="fw-bold">Upcoming consultations</h2><div class="content-card table-responsive"><table class="table align-middle"><thead><tr><th>Student</th><th>Date</th><th>Time</th><th>Type / Details</th><th></th></tr></thead><tbody><?php if($rows->num_rows): while($r=$rows->fetch_assoc()): ?><tr><td><?= e($r['student']) ?></td><td><?= e($r['consultation_date']) ?></td><td><?= e(substr($r['start_time'],0,5)) ?>–<?= e(substr($r['end_time'],0,5)) ?></td><td><?= e($r['consultation_type']) ?><br><small><?= $r['consultation_type']==='Online'?'<a target="_blank" rel="noopener" href="'.e($r['meeting_link']).'">Meeting link</a>':e($r['location']) ?></small></td><td><?= status_badge($r['status']) ?></td></tr><?php endwhile; else: ?><tr><td colspan="5" class="text-center text-secondary">No upcoming approved consultations.</td></tr><?php endif; ?></tbody></table></div></section></div>
+<?php require '../includes/footer.php'; ?>

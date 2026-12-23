@@ -1,0 +1,8 @@
+<?php
+require_once '../config/database.php'; require_once '../includes/auth.php'; require_lecturer();
+$id=(int)($_GET['id']??0);$uid=(int)current_user()['user_id'];
+$st=$conn->prepare("SELECT b.*,s.*,u.full_name student,u.email student_email FROM bookings b JOIN consultation_slots s ON s.slot_id=b.slot_id JOIN users u ON u.user_id=b.student_id WHERE b.booking_id=? AND s.lecturer_id=?");$st->bind_param('ii',$id,$uid);$st->execute();$b=$st->get_result()->fetch_assoc();if(!$b){http_response_code(404);exit('Consultation not found.');}
+$pageTitle='Consultation details';$base='../';require '../includes/header.php';
+?>
+<div class="dashboard-layout"><aside><?php require '../includes/sidebar.php'; ?></aside><section class="dashboard-main"><h2 class="fw-bold">Consultation details</h2><div class="content-card"><p><strong>Student:</strong> <?= e($b['student']) ?></p><p><strong>Email:</strong> <?= e($b['student_email']) ?></p><p><strong>Date:</strong> <?= e($b['consultation_date']) ?></p><p><strong>Time:</strong> <?= e(substr($b['start_time'],0,5)) ?>–<?= e(substr($b['end_time'],0,5)) ?></p><p><strong>Type:</strong> <?= e($b['consultation_type']) ?></p><p><strong>Status:</strong> <?= status_badge($b['status']) ?></p><p><strong>Reason:</strong><br><?= nl2br(e($b['booking_reason'])) ?></p><?php if($b['consultation_type']==='Online'): ?><p><strong>Meeting link:</strong> <a target="_blank" rel="noopener" href="<?= e($b['meeting_link']) ?>">Open meeting</a></p><?php else: ?><p><strong>Location:</strong> <?= e($b['location']) ?></p><?php endif; ?><a class="btn btn-outline-secondary" href="booking_requests.php">Back to requests</a></div></section></div>
+<?php require '../includes/footer.php'; ?>
