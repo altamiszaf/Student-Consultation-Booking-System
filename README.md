@@ -4,7 +4,7 @@ A PHP/MySQL web application for students to request lecturer consultation sessio
 
 ## Requirements
 - XAMPP (Apache, MySQL, PHP 8+ recommended)
-- Modern browser
+- Modern browser.
 - phpMyAdmin
 
 ## Installation
