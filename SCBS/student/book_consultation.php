@@ -253,4 +253,4 @@ $pageTitle='Request consultation'; $base='../'; require '../includes/header.php'
 
 <?php require '../includes/footer.php'; ?>
 
-// M2: Validate slot availability and handle active_slot_id constraint
+// M2: Validate slot availability and handle active_slot_id constraint.
