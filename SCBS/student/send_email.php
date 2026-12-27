@@ -10,7 +10,7 @@ require_student();
 use PHPMailer\PHPMailer\PHPMailer;
 
 /**
- * Templat emel rasmi (HTML jadual + gaya sebaris supaya serasi dengan Gmail & Outlook).
+ * Templat emel rasmi (HTML jadual + gaya sebaris supaya serasi dengan Gmail & Outlook). hi
  * $d: lecturer, student, sid, email, programme, subject, message, date, logo_src
  */
 function scbs_email_html(array $d): string {
