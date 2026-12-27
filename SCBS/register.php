@@ -867,3 +867,5 @@ require 'includes/header.php';
 </script>
 
 <?php require 'includes/footer.php'; ?>
+
+// M6: Restrict student registration/login to @scbs.uum.edu.my domain and highlight invalid input
