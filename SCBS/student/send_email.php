@@ -313,3 +313,5 @@ $pageTitle = 'Email lecturer'; $base = '../'; require '../includes/header.php';
 </script>
 
 <?php require '../includes/footer.php'; ?>
+
+// M4: Log outbound email status (Sent/Failed) and insert notification alert
