@@ -494,3 +494,5 @@ require 'includes/header.php';
 </script>
 
 <?php require 'includes/footer.php'; ?>
+
+// M5: Validate required fields and display inline error banner on invalid submission
