@@ -13,3 +13,4 @@ if (!function_exists('require_admin')) {
         }
     }
 }
+// M1: Enforce Admin role check and handle add/remove user actions
